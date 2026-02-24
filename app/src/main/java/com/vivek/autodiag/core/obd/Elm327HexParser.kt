@@ -8,6 +8,7 @@ sealed interface ParsedPidValue {
     data class Rpm(val value: Int) : ParsedPidValue
     data class SpeedKmh(val value: Int) : ParsedPidValue
     data class CoolantTempC(val value: Int) : ParsedPidValue
+    data class IntakeTempC(val value: Int) : ParsedPidValue
     data class ThrottlePercent(val value: Double) : ParsedPidValue
     data class ControlVoltage(val volts: Double) : ParsedPidValue
     data class HybridSocPercent(val value: Double) : ParsedPidValue
@@ -31,6 +32,7 @@ class Elm327HexParser @Inject constructor() {
             }
             ObdConstants.Pid.PID_VEHICLE_SPEED -> ParsedPidValue.SpeedKmh(a)
             ObdConstants.Pid.PID_COOLANT_TEMP -> ParsedPidValue.CoolantTempC(a - 40)
+            ObdConstants.Pid.PID_INTAKE_TEMP -> ParsedPidValue.IntakeTempC(a - 40)
             ObdConstants.Pid.PID_THROTTLE_POS -> ParsedPidValue.ThrottlePercent((a * 100.0) / 255.0)
             ObdConstants.Pid.PID_CONTROL_MODULE_VOLTAGE -> {
                 if (b == null) return null
