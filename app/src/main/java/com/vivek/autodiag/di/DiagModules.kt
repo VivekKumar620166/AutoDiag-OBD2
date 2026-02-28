@@ -16,8 +16,10 @@ import com.vivek.autodiag.data.datasource.ObdDiagnosticsRemoteDataSource
 import com.vivek.autodiag.data.datasource.RoomTelemetryLocalDataSource
 import com.vivek.autodiag.data.datasource.TelemetryLocalDataSource
 import com.vivek.autodiag.data.repository.DiagnosticsRepositoryImpl
+import com.vivek.autodiag.data.repository.DtcLookupRepositoryImpl
 import com.vivek.autodiag.data.repository.TelemetryRepositoryImpl
 import com.vivek.autodiag.domain.repository.DiagnosticsRepository
+import com.vivek.autodiag.domain.repository.DtcLookupRepository
 import com.vivek.autodiag.domain.repository.TelemetryRepository
 import dagger.Binds
 import dagger.Module
@@ -58,6 +60,10 @@ abstract class DiagBindingsModule {
     @Binds
     @Singleton
     abstract fun bindDiagnosticsRepository(impl: DiagnosticsRepositoryImpl): DiagnosticsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindDtcLookupRepository(impl: DtcLookupRepositoryImpl): DtcLookupRepository
 }
 
 @Module
