@@ -77,25 +77,6 @@ class Elm327HexParser @Inject constructor() {
         return "$systemChar$secondDigit$thirdChar$lowHex"
     }
 
-    private fun tokenizeHexBytes(rawFrame: String): List<Int>? {
-        val cleaned = rawFrame
-            .replace(">", "")
-            .replace("\r", " ")
-            .replace("\n", " ")
-            .trim()
-        if (cleaned.isEmpty() || cleaned.contains("NO DATA", ignoreCase = true)) return null
-
-        val parts = cleaned.split(WHITESPACE_REGEX)
-        val out = ArrayList<Int>(parts.size)
-        for (token in parts) {
-            val parsed = token.toIntOrNull(16) ?: return null
-            if (parsed !in 0..255) return null
-            out.add(parsed)
-        }
-        return out
-    }
-
-    private companion object {
-        val WHITESPACE_REGEX = Regex("\\s+")
-    }
+    private fun tokenizeHexBytes(rawFrame: String): List<Int>? =
+        HexFrameSanitizer.toByteTokens(rawFrame)
 }
