@@ -1,0 +1,7 @@
+# AutoDiag-OBD2 Project Guidelines
+
+- Keep `domain/` pure Kotlin with zero `android.*` or `androidx.room.*` imports.
+- Parse ELM327 AT/OBD-II hex frames on `DispatcherProvider.default`; keep UI frames at 60 FPS.
+- Put shared Compose theme tokens, reusable widgets, formatters, and Flow extensions under `core/utils/`.
+- Back all colors, dimens, and user-facing strings with `res/values/`.
+- Keep `allowBackup="false"`, `cleartextTrafficPermitted="false"`, and API 31+ `neverForLocation` Bluetooth flags intact.
