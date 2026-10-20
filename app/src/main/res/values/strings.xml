@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AutoDiag OBD2</string>
+    <string name="tagline_ev_obd">ELM327 &amp; EV Telemetry</string>
+    <string name="tab_cockpit">Cockpit</string>
+    <string name="tab_dtc">DTC Scanner</string>
+    <string name="tab_trips">Trip Logs</string>
+    <string name="transport_sim_active">MOCK ELM327 STREAM</string>
+    <string name="transport_bt_active">BT SPP ADAPTER</string>
+    <string name="label_rpm">Engine / Motor RPM</string>
+    <string name="label_speed">Vehicle Speed</string>
+    <string name="unit_rpm">RPM</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="metric_coolant">Coolant Temp</string>
+    <string name="metric_voltage">Aux 12V Battery</string>
+    <string name="metric_throttle">Throttle / Torque</string>
+    <string name="metric_ev_soc">HV Pack SoC</string>
+    <string name="cta_pause_stream">Pause Telemetry</string>
+    <string name="cta_resume_stream">Resume Telemetry</string>
+    <string name="cta_start_trip">Start Trip Log</string>
+    <string name="cta_stop_trip">Save Trip Log</string>
+    <string name="cta_scan_dtc">Scan ECU Faults</string>
+    <string name="cta_clear_dtc">Clear DTCs (Mode 04)</string>
+    <string name="filter_dtc_all">All</string>
+    <string name="filter_dtc_critical">Critical</string>
+    <string name="filter_dtc_active">Confirmed</string>
+    <string name="filter_dtc_pending">Pending</string>
+    <string name="search_dtc_hint">Filter by code or subsystem (e.g. P0300)</string>
+    <string name="freeze_frame_title_format">Freeze-Frame Snapshot (%1$s)</string>
+    <string name="freeze_frame_metrics_format">%1$d RPM · %2$d km/h · Coolant %3$d°C · %4$.1fV · SoC %5$.0f%%</string>
+    <string name="health_nominal">ECU &amp; HV Systems Nominal</string>
+    <string name="health_attention">Diagnostic Check Recommended</string>
+    <string name="dtc_empty">No active diagnostic trouble codes stored</string>
+    <string name="trips_empty">No logged trips yet. Start trip recording from Cockpit.</string>
+    <string name="trip_duration_format">%1$ds Drive</string>
+    <string name="trip_dtc_badge_format">DTC %1$d · Eco %2$d</string>
+    <string name="cta_export_csv">Generate CSV Trip Report</string>
+    <string name="csv_report_preview_title">Exported Telemetry CSV Preview</string>
+    <string name="trip_summary_format">Peak %1$d km/h · %2$d RPM · Min %3$.1fV</string>
+    <string name="fg_channel_name">OBD-II Telemetry</string>
+    <string name="fg_notif_title">AutoDiag OBD-II Active</string>
+    <string name="fg_notif_body">Streaming live PID telemetry frames</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">12dp</dimen>
+    <dimen name="space_lg">16dp</dimen>
+    <dimen name="radius_chip">8dp</dimen>
+    <dimen name="radius_card">14dp</dimen>
+    <dimen name="border_stroke">1dp</dimen>
+    <dimen name="gauge_size">156dp</dimen>
+    <dimen name="gauge_stroke">10dp</dimen>
+    <dimen name="needle_stroke">3dp</dimen>
+    <dimen name="icon_sm">16dp</dimen>
+</resources>
