@@ -13,3 +13,4 @@
 *.keystore
 .env
 .env.*
+.cursorrules
