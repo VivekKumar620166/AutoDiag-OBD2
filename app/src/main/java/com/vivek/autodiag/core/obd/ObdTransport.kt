@@ -92,23 +92,3 @@ class SimulatedElm327Transport @Inject constructor(
         return AppResult.Success(Unit)
     }
 }
-
-@Suppress("unused")
-class BluetoothSppElm327Transport @Inject constructor(
-    private val hexParser: Elm327HexParser,
-    private val config: AutoDiagConfig,
-) : ObdTransport {
-
-    override fun streamTelemetry(): Flow<ObdTelemetry> = flow {
-        throw IllegalStateException("Bluetooth SPP adapter requires physical paired device (${config.elm327SppUuid})")
-    }
-
-    override suspend fun queryStoredDtcs(): AppResult<List<String>> =
-        AppResult.Failure(AppError.BluetoothUnavailable("No paired ELM327 adapter connected"))
-
-    override suspend fun queryPendingDtcs(): AppResult<List<String>> =
-        AppResult.Failure(AppError.BluetoothUnavailable("No paired ELM327 adapter connected"))
-
-    override suspend fun clearDtcs(): AppResult<Unit> =
-        AppResult.Failure(AppError.BluetoothUnavailable("No paired ELM327 adapter connected"))
-}
